@@ -2,7 +2,7 @@
 
 One model of Charly the bee with a skeleton inside, an animation for every pose of the brand, and the props that
 belong to them. It looks drawn: flat paint, uneven brush lines, 12 pictures a second, each held until the next. No
-lights, gradients or shadows.
+lights, gradients or cast shadows: light and shade are painted on.
 
 | File | What it is |
 |---|---|
@@ -23,7 +23,7 @@ Charly with the magnifier. `idle`, `walk` and `rest` are the three that show no 
 `MouthOpen`. `R` and `L` are Charly's own right and left, here and in every bone name.
 
 **Your own objects.** Make them children of the bones `SocketHandR`, `SocketHandL`, `SocketHat` or `SocketBack`.
-In `charly.glb`, one unit is about half of Charly's height, Y is up and Charly faces +Z. `cook`, `graduate` and
+In `charly.glb`, Charly is about 2.4 units tall, Y is up and Charly faces +Z. `cook`, `graduate` and
 `hardhat` show a hat of their own.
 
 **See it.** From the root of the repository, with internet access (the viewer loads three.js from a CDN):
@@ -64,8 +64,9 @@ Scripts write `charly.glb`, `charly.blend` and `poses/`: an edit in one of these
 page are edited by hand.
 
 - **The face** is the one of the flat drawings. Draw it in `source/trace-brand.py`, where `BROWS`, `OPEN`, `NOSE` and `SMILE`
-  hold its shapes, and run that script as [`brand/README.md`](../brand/README.md) says. It puts the face on every flat figure.
-  Then run the four scripts below: the first takes the face from `brand/drawings/head.svg`. Keep the parts in number and order,
+  hold its shapes, and run that script as [`brand/README.md`](../brand/README.md) says. It puts the face on every flat figure whose own is not kept.
+  Then run the four scripts below, the first of which takes the face from `brand/drawings/head.svg`, and `source/build.sh blend`,
+  because both films contain Charly. Keep the parts in number and order,
   because it finds each one by its place: two brows, the right eye (white, pupil, lid), the left eye (the same three), the nose,
   the corner of the smile, the smile. A new smile changes `SmileWide` with it. The open mouth of `MouthOpen` is drawn in
   `build-charly-3d.py`, so compare the two after a new smile.

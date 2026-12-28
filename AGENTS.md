@@ -60,6 +60,8 @@ bpy.data.objects['SignBoard-fedora'].hide_render = True          # without its b
 # one hive, set down on free site 7 of the meadow
 bpy.ops.import_scene.gltf(filepath=str(repo/'hives/charly-hives.glb'))
 bpy.ops.import_scene.gltf(filepath=str(repo/'meadow/meadow.glb'))
+for o in [o for o in bpy.data.objects if o.name.startswith('hive-') and o.name != 'hive-rhel']:
+    bpy.data.objects.remove(o)                                    # the file holds every building
 bpy.data.objects['hive-rhel'].matrix_world = bpy.data.objects['Place-07'].matrix_world
 ```
 
@@ -78,7 +80,8 @@ For three.js, use the example in `README.md`.
 | `character/stills/`, `character/all-poses.png`, `meadow/monument.jpg`, `rooms/interiors.jpg`, `hives/hives.jpg` | screenshots; no script makes them |
 
 Never edit a generated file. Change its source, rebuild, and commit both together. When you change `charly.glb`, rebuild the
-`blend` step too, because both films contain Charly. When the look changes, renew the screenshots.
+`blend` step too, because both films contain Charly. When the look changes, take the screenshots again: from the
+viewer for the meadow and the rooms, from `character/viewer.html` for Charly.
 
 ## Keep to these
 
