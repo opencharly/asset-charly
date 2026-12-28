@@ -1,7 +1,8 @@
 # asset-charly
 
-Charly the bee in 3D, and the world Charly lives in: a rigged character with 52 animations, a flower meadow with 24 hives,
-a room inside every hive, and the Blender films that put them together. Made for OpenCharly's videos, pages and pictures.
+The home of everything that shows Charly the bee: the logo and the flat drawings, a rigged 3D character with 52 animations, a
+flower meadow with 24 hives, a room inside every hive, and the Blender films that put them together. Made for OpenCharly's
+videos, pages and pictures.
 
 ![Charly beside the monument to the first server, in front of the tree](meadow/monument.jpg)
 
@@ -9,6 +10,7 @@ a room inside every hive, and the Blender films that put them together. Made for
 
 | Folder | What it holds |
 |---|---|
+| [`brand/`](brand/README.md) | the logo, 66 flat drawings of Charly, the icons, and the supplied sheets they come from |
 | [`character/`](character/README.md) | Charly: `charly.glb` and `charly.blend`, a skeleton, 52 animations, props, and a still of 51 poses |
 | `meadow/` | the outdoor set: `meadow.glb`, the film `charly-meadow.blend` (14 shots, 78 seconds), the map, and `shots.json` |
 | `rooms/` | the inside of each of the 24 hives: `charly-rooms.glb`, the film `charly-rooms.blend` (24 shots), and `rooms.json` |
@@ -89,7 +91,8 @@ source/build.sh rooms viewer     # or only some of: meadow rooms hives map blend
 ```
 
 The map needs Chrome. If it is not at `/usr/bin/google-chrome`, set `CHROME` to its path. Charly's own scripts are
-described in [`character/README.md`](character/README.md).
+described in [`character/README.md`](character/README.md), those of the logo and the drawings in
+[`brand/README.md`](brand/README.md).
 
 **Put a hive on a free site.** Pick a number from the map, write the hive's name into that entry of `source/plots.json`, and
 run `source/build.sh`. Nothing else on the meadow moves. Nine buildings are designed and waiting: `rhel`, `centos`, `rocky`,
@@ -104,4 +107,6 @@ at the end.
   [SIL Open Font License](source/JetBrainsMono-OFL.txt).
 - The hives are original buildings that only nod to the projects they are named after, through colour and theme. The names
   belong to those projects, and OpenCharly's use of them implies no endorsement.
+- Two sheets in `brand/sheets/`, the hive icon sheets, also show logos of other projects. Those are not covered by this
+  repository's licence. Do not use them.
 - A red fedora is also Red Hat's trademark. Check that before you use the `fedora` hive in public.
