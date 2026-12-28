@@ -1,0 +1,10 @@
+{
+  "name": "asset-charly",
+  "private": true,
+  "description": "Tools that draw the map and the pose stills; the assets themselves need nothing installed",
+  "devDependencies": {
+    "playwright-core": "^1.0.0",
+    "sharp": "0.35.5",
+    "three": "0.170.0"
+  }
+}

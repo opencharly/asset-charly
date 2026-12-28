@@ -1,0 +1,725 @@
+{
+ "about": "Every building site on Charly's meadow; the Charly hive itself is the tree and needs none. A site without a hive is plain meadow, marked only on the map. To build one, write its name (a key of BUILDS in build_meadow.py) into 'hive'; nothing else moves. part: near = OpenCharly's own, west = Linux distributions, east = backends and substrates.",
+ "plots": [
+  {
+   "no": 1,
+   "x": -20.3,
+   "z": -10.6,
+   "turn": 6.4,
+   "part": "near",
+   "hive": "deploy",
+   "size": 1.04
+  },
+  {
+   "no": 2,
+   "x": 20.2,
+   "z": 4.7,
+   "turn": -18.1,
+   "part": "east",
+   "hive": "kindcluster",
+   "size": 1.04
+  },
+  {
+   "no": 3,
+   "x": -4.1,
+   "z": -26.8,
+   "turn": -0.0,
+   "part": "near",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 4,
+   "x": 5.8,
+   "z": -27.7,
+   "turn": 0.8,
+   "part": "near",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 5,
+   "x": -14.0,
+   "z": -24.1,
+   "turn": 3.5,
+   "part": "near",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 6,
+   "x": -19.4,
+   "z": 19.1,
+   "turn": 3.7,
+   "part": "near",
+   "hive": "verify",
+   "size": 1.04
+  },
+  {
+   "no": 7,
+   "x": 25.6,
+   "z": 12.8,
+   "turn": -19.7,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 8,
+   "x": 16.6,
+   "z": 21.8,
+   "turn": -8.8,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 9,
+   "x": -23.0,
+   "z": -27.7,
+   "turn": 14.8,
+   "part": "near",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 10,
+   "x": -10.4,
+   "z": 33.5,
+   "turn": 14.0,
+   "part": "near",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 11,
+   "x": 31.9,
+   "z": 20.9,
+   "turn": -14.1,
+   "part": "east",
+   "hive": "kubevirt",
+   "size": 1.04
+  },
+  {
+   "no": 12,
+   "x": 40.0,
+   "z": -13.3,
+   "turn": -20.9,
+   "part": "east",
+   "hive": "kubernetes",
+   "size": 1.04
+  },
+  {
+   "no": 13,
+   "x": -29.3,
+   "z": 26.3,
+   "turn": 25.7,
+   "part": "near",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 14,
+   "x": -37.4,
+   "z": -25.9,
+   "turn": 24.4,
+   "part": "near",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 15,
+   "x": 15.7,
+   "z": 38.0,
+   "turn": -11.8,
+   "part": "east",
+   "hive": "libvirt",
+   "size": 1.04
+  },
+  {
+   "no": 16,
+   "x": 27.4,
+   "z": 33.5,
+   "turn": -21.8,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 17,
+   "x": 41.8,
+   "z": -25.0,
+   "turn": -34.3,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 18,
+   "x": -46.4,
+   "z": -19.6,
+   "turn": 24.2,
+   "part": "near",
+   "hive": "services",
+   "size": 1.04
+  },
+  {
+   "no": 19,
+   "x": 40.0,
+   "z": 29.0,
+   "turn": -16.7,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 20,
+   "x": -14.0,
+   "z": 46.1,
+   "turn": 2.2,
+   "part": "near",
+   "hive": "desktop",
+   "size": 1.04
+  },
+  {
+   "no": 21,
+   "x": 50.8,
+   "z": -18.7,
+   "turn": -22.9,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 22,
+   "x": -31.1,
+   "z": 40.7,
+   "turn": 16.1,
+   "part": "near",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 23,
+   "x": -42.8,
+   "z": 29.9,
+   "turn": 18.2,
+   "part": "west",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 24,
+   "x": -54.5,
+   "z": -7.9,
+   "turn": 41.0,
+   "part": "near",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 25,
+   "x": 12.1,
+   "z": 51.5,
+   "turn": -13.8,
+   "part": "near",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 26,
+   "x": 23.8,
+   "z": 48.8,
+   "turn": -11.7,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 27,
+   "x": 58.9,
+   "z": -9.7,
+   "turn": -43.5,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 28,
+   "x": -59.0,
+   "z": -18.7,
+   "turn": 29.9,
+   "part": "near",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 29,
+   "x": -58.1,
+   "z": 14.6,
+   "turn": 29.9,
+   "part": "west",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 30,
+   "x": 39.1,
+   "z": 43.4,
+   "turn": -23.3,
+   "part": "east",
+   "hive": "vm",
+   "size": 1.04
+  },
+  {
+   "no": 31,
+   "x": 61.6,
+   "z": -19.6,
+   "turn": -29.8,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 32,
+   "x": -25.7,
+   "z": 54.2,
+   "turn": 15.4,
+   "part": "near",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 33,
+   "x": -65.3,
+   "z": 0.2,
+   "turn": 33.7,
+   "part": "west",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 34,
+   "x": 67.0,
+   "z": -2.5,
+   "turn": -38.0,
+   "part": "east",
+   "hive": "pod",
+   "size": 1.04
+  },
+  {
+   "no": 35,
+   "x": 6.7,
+   "z": 63.2,
+   "turn": -0.5,
+   "part": "near",
+   "hive": "ai",
+   "size": 1.04
+  },
+  {
+   "no": 36,
+   "x": -15.8,
+   "z": 62.3,
+   "turn": 15.3,
+   "part": "near",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 37,
+   "x": 17.5,
+   "z": 63.2,
+   "turn": -14.3,
+   "part": "near",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 38,
+   "x": -50.9,
+   "z": 44.3,
+   "turn": 28.8,
+   "part": "west",
+   "hive": "arch",
+   "size": 1.04
+  },
+  {
+   "no": 39,
+   "x": -69.8,
+   "z": -13.3,
+   "turn": 48.2,
+   "part": "west",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 40,
+   "x": 71.5,
+   "z": -13.3,
+   "turn": -50.7,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 41,
+   "x": 67.9,
+   "z": 20.9,
+   "turn": -48.8,
+   "part": "east",
+   "hive": "podman",
+   "size": 1.04
+  },
+  {
+   "no": 42,
+   "x": -71.6,
+   "z": 10.1,
+   "turn": 40.0,
+   "part": "west",
+   "hive": "debian",
+   "size": 1.04
+  },
+  {
+   "no": 43,
+   "x": 74.2,
+   "z": 6.5,
+   "turn": -42.0,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 44,
+   "x": -71.6,
+   "z": 24.5,
+   "turn": 45.3,
+   "part": "west",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 45,
+   "x": -78.8,
+   "z": -4.3,
+   "turn": 48.1,
+   "part": "west",
+   "hive": "ubuntu",
+   "size": 1.04
+  },
+  {
+   "no": 46,
+   "x": 80.5,
+   "z": -4.3,
+   "turn": -41.3,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 47,
+   "x": -23.0,
+   "z": 74.0,
+   "turn": 13.3,
+   "part": "near",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 48,
+   "x": 78.7,
+   "z": 18.2,
+   "turn": -52.9,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 49,
+   "x": 24.7,
+   "z": 74.0,
+   "turn": -13.5,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 50,
+   "x": 14.8,
+   "z": 76.7,
+   "turn": -8.2,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 51,
+   "x": -79.7,
+   "z": 18.2,
+   "turn": 50.1,
+   "part": "west",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 52,
+   "x": -70.7,
+   "z": 41.6,
+   "turn": 52.0,
+   "part": "west",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 53,
+   "x": -84.2,
+   "z": 4.7,
+   "turn": 37.7,
+   "part": "west",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 54,
+   "x": 78.7,
+   "z": 32.6,
+   "turn": -38.5,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 55,
+   "x": -66.2,
+   "z": 53.3,
+   "turn": 41.5,
+   "part": "west",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 56,
+   "x": 86.8,
+   "z": 8.3,
+   "turn": -45.3,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 57,
+   "x": -36.5,
+   "z": 75.8,
+   "turn": 14.2,
+   "part": "near",
+   "hive": "platform",
+   "size": 1.04
+  },
+  {
+   "no": 58,
+   "x": -79.7,
+   "z": 33.5,
+   "turn": 41.0,
+   "part": "west",
+   "hive": "fedora",
+   "size": 1.04
+  },
+  {
+   "no": 59,
+   "x": 63.4,
+   "z": 58.7,
+   "turn": -36.0,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 60,
+   "x": 36.4,
+   "z": 77.6,
+   "turn": -14.7,
+   "part": "east",
+   "hive": "qemu",
+   "size": 1.04
+  },
+  {
+   "no": 61,
+   "x": -88.7,
+   "z": 13.7,
+   "turn": 50.8,
+   "part": "west",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 62,
+   "x": 75.1,
+   "z": 49.7,
+   "turn": -46.9,
+   "part": "east",
+   "hive": "containerd",
+   "size": 1.04
+  },
+  {
+   "no": 63,
+   "x": 88.6,
+   "z": 24.5,
+   "turn": -39.3,
+   "part": "east",
+   "hive": "docker",
+   "size": 1.04
+  },
+  {
+   "no": 64,
+   "x": 13.0,
+   "z": 88.4,
+   "turn": -4.3,
+   "part": "east",
+   "hive": "local",
+   "size": 1.04
+  },
+  {
+   "no": 65,
+   "x": -88.7,
+   "z": 26.3,
+   "turn": 36.9,
+   "part": "west",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 66,
+   "x": -16.7,
+   "z": 88.4,
+   "turn": 2.2,
+   "part": "near",
+   "hive": "devtools",
+   "size": 1.04
+  },
+  {
+   "no": 67,
+   "x": 24.7,
+   "z": 87.5,
+   "turn": -15.6,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 68,
+   "x": -64.4,
+   "z": 68.6,
+   "turn": 39.0,
+   "part": "west",
+   "hive": "cachyos",
+   "size": 1.04
+  },
+  {
+   "no": 69,
+   "x": -33.8,
+   "z": 87.5,
+   "turn": 26.5,
+   "part": "near",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 70,
+   "x": 35.5,
+   "z": 87.5,
+   "turn": -15.7,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 71,
+   "x": 87.7,
+   "z": 41.6,
+   "turn": -35.5,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 72,
+   "x": -87.8,
+   "z": 41.6,
+   "turn": 50.2,
+   "part": "west",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 73,
+   "x": 49.0,
+   "z": 83.9,
+   "turn": -27.5,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 74,
+   "x": -50.9,
+   "z": 83.0,
+   "turn": 37.8,
+   "part": "near",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 75,
+   "x": 60.7,
+   "z": 76.7,
+   "turn": -42.6,
+   "part": "east",
+   "hive": "krun",
+   "size": 0.98
+  },
+  {
+   "no": 76,
+   "x": -83.3,
+   "z": 53.3,
+   "turn": 50.7,
+   "part": "west",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 77,
+   "x": 84.1,
+   "z": 58.7,
+   "turn": -47.8,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 78,
+   "x": 73.3,
+   "z": 71.3,
+   "turn": -46.1,
+   "part": "east",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 79,
+   "x": -78.8,
+   "z": 65.9,
+   "turn": 49.8,
+   "part": "west",
+   "hive": null,
+   "size": 1.04
+  },
+  {
+   "no": 80,
+   "x": -67.1,
+   "z": 78.5,
+   "turn": 38.7,
+   "part": "west",
+   "hive": null,
+   "size": 1.04
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+import {chromium} from 'playwright-core';import http from 'http';import fs from 'fs';
+const s=http.createServer((q,r)=>{const f=(q.url.startsWith('/node_modules')?'..':'.')+q.url;if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':f.endsWith('js')?'text/javascript':f.endsWith('html')?'text/html':'application/octet-stream'});r.end(fs.readFileSync(f))}).listen(8147);
+const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://localhost:8147/sprites.html');await p.waitForFunction('window.done',null,{timeout:90000});
+const P=JSON.parse(fs.readFileSync('plots.json')).plots;fs.mkdirSync('sp',{recursive:true});const meta={};const S=async(id,...a)=>{const u=await p.evaluate(a=>sprite(...a),a);fs.writeFileSync(`sp/${id}.png`,Buffer.from(u.url.split(',')[1],'base64'));meta[id]=[u.ax,u.ay]};
+const J=JSON.parse(fs.readFileSync(process.argv[2])),B=fs.readFileSync('meadow.glb'),N=JSON.parse(B.subarray(20,20+B.readUInt32LE(12))).nodes;for(const j of J){const n=j[0]!='tree'&&N.find(n=>n.name==j[2][0]);if(n)j[3]=n.translation}      // landmarks are where the set has them
+for(const j of J)await S(...j);
+for(const n of await p.evaluate('names')){const k=n.slice(5),q=P.find(x=>x.hive==k);await S('h_'+k,'h',[n],[0,0,0],(q?q.turn:0)*Math.PI/180,60);await S('s_'+k,'h',[n],[0,0,0],.42,60,12)}
+fs.writeFileSync('sp/meta.json',JSON.stringify(meta));await b.close();s.close();

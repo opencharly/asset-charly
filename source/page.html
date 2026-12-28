@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Charly's meadow</title>
+<meta name="claude:search" content="Interactive 3D film set for Charly the bee videos, drawn like an anime background. On a wide flower meadow under a great hollow tree the tree is the Charly hive and 24 more stand spread evenly among the flowers, every one a building of its own in its project's colours (a red house with a hat, an arch, a house in a glasshouse, a lighthouse). Every hive has an inside to film in: a room with a moving exhibit that shows what the hive is about and a board with one line of charly. Worn paths, fruit trees, turf-roofed halls, a honey ropeway, a repository in a brick gasometer, a monument to the first server cased in toy blocks, a water tower and a chimney with a golden bonnet. 13 shots outside, 24 inside, 51 Charly animations, free camera. Also: apiary, storyboard previz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{color-scheme:light dark;--bar:light-dark(#FFF9F0,#1C191A);--ink:light-dark(#2A2627,#F9EBD7);--line:light-dark(#2A2627,#F9EBD7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--bar);color:var(--ink);font:500 16px/1.4 Inter,system-ui,sans-serif;overflow:hidden}
+#stage{flex:1;min-height:0;position:relative;background:#7FAFBE;color:#2A2627}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+h1{position:absolute;left:20px;top:16px;margin:0;font-size:clamp(26px,5vw,42px);font-weight:800;line-height:1.05;letter-spacing:-.02em;pointer-events:none}
+#msg{position:absolute;inset:auto 20px 20px;margin:0;text-align:center}
+footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;padding:12px 16px 14px;border-top:2px solid var(--line)}
+footer div{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:15px;color:inherit;background:none;border:2px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:#FDB515;color:#2A2627;border-color:#2A2627}
+select{font:inherit;color:inherit;background:var(--bar);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:0 10px;min-width:190px}select:focus-visible,button:focus-visible{outline:3px solid #8A4B00;outline-offset:2px}
+:root[data-theme=dark] select{font:inherit;color:inherit;background:var(--bar);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:0 10px;min-width:190px}select:focus-visible,button:focus-visible{outline-color:#fff}
+label{display:flex;align-items:center;gap:8px;font-size:14px}
+#bar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:#2A2627;transform-origin:0 0;transform:scaleX(0)}
+button:disabled{opacity:.5}
+@media(max-width:600px){footer{padding:10px 12px 12px}footer div{display:grid;width:100%}#shot{grid-template-columns:44px 1fr 44px 92px}#who{grid-template-columns:1fr 1fr}#who label{flex-direction:column;align-items:stretch;gap:3px}button{padding:0 4px}select{min-width:0;width:100%}#view{grid-template-columns:repeat(3,1fr)}#stage:fullscreen{width:100%}}
+h1,#msg,#bar{z-index:1}h1{left:14px;top:14px;padding:5px 12px 7px;background:#FFF9F0;color:#2A2627;border:2px solid #2A2627;border-radius:12px;font-size:clamp(20px,3vw,30px)}[hidden]{display:none!important}
+</style></head><body>
+<main id="stage"><h1>Charly's meadow</h1><canvas id="c" aria-label="3D film set: Charly's tree and the server hives on a flower meadow. Drag to look around, pinch or scroll to zoom."></canvas><p id="msg" role="status">Loading the meadow…</p><div id="bar"></div></main>
+<footer><div id="shot" role="group" aria-label="Camera shot"><button id="prev" aria-label="Previous shot">‹</button><select id="shots" aria-label="Choose a shot"></select><button id="next" aria-label="Next shot">›</button><button id="film" aria-pressed="false">Play film</button></div>
+<div id="who" role="group" aria-label="Charly"><label>Charly <select id="clips"></select></label><label>stands <select id="spots"></select></label></div>
+<div id="view" role="group" aria-label="View"><button id="play" aria-pressed="true">Motion</button><button id="clean" aria-pressed="false">Hide title</button><button id="full">Full screen</button></div></footer>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const $ = i => document.getElementById(i), stage = $('stage'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, test = new URLSearchParams(location.search).has('test');
+const {spots, views, shots} = /*SHOTS*/, IN = /*ROOMS*/; const outside = shots.length; Object.assign(spots, IN.spots); Object.assign(views, IN.views); shots.push(...IN.shots);
+const r = new T.WebGLRenderer({canvas: $('c'), antialias: true, preserveDrawingBuffer: test}); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setClearColor('#F1DDB2');
+const scene = new T.Scene(), cam = new T.PerspectiveCamera(36, 1, .15, 520), ctl = new OrbitControls(cam, r.domElement); Object.assign(ctl, {enableDamping: true, minDistance: 1.5, maxDistance: 150, maxPolarAngle: 1.62}); let fov = 36;
+const lens = () => { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w/h; const t = Math.tan(fov*Math.PI/360); cam.fov = 2*Math.atan(Math.max(t, t*16/9*(indoors ? .8 : .52)/cam.aspect))*180/Math.PI; cam.updateProjectionMatrix(); dirty = true; };
+let dirty = true, shot = null, indoors = false; const aside = () => indoors && cam.aspect < 1 ? 1.2 : 0; new ResizeObserver(lens).observe(stage); lens();
+const press = (b, v) => b.setAttribute('aria-pressed', v), on = b => b.getAttribute('aria-pressed') === 'true';
+const boil = {value: 0}, inked = (m, k) => { m.onBeforeCompile = s => { s.uniforms.boil = boil; s.vertexShader = 'uniform float boil;\n'+s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\ntransformed += ${k}*sin(position.yzx*vec3(13., 11., 12.)/${k}*.0055+position.zxy*3.+boil*vec3(2.1, 3.7, 5.3));`); }; m.customProgramCacheKey = () => 'ink'+k; return m; };
+const paint = new T.MeshBasicMaterial({vertexColors: true}), line = new T.MeshBasicMaterial({vertexColors: true})      /* the scenery is painted and holds still; only Charly's ink is alive */;
+// one drawing per object: all of its flat colours go into one mesh, so a phone has little to do
+function join(node) {
+  const parts = node.isMesh ? [node] : node.children.filter(c => c.isMesh); if (!parts.length) return;
+  for (const [mat, set] of [[paint, parts.filter(p => p.material.name !== 'Outline')], [line, parts.filter(p => p.material.name === 'Outline')]]) {
+    if (!set.length) continue; let nv = 0, ni = 0; for (const p of set) { nv += p.geometry.attributes.position.count; ni += p.geometry.index.count; }
+    const P = new Float32Array(nv*3), C = new Uint16Array(nv*3), I = new Uint32Array(ni); let v = 0, i = 0;
+    for (const p of set) { const a = p.geometry.attributes.position, x = p.geometry.index.array, c = p.material.color.toArray().map(q => Math.round(q*65535)); P.set(a.array, v*3); for (let k = v*3; k < (v+a.count)*3; k += 3) { C[k] = c[0]; C[k+1] = c[1]; C[k+2] = c[2]; } for (let k = 0; k < x.length; k++) I[i+k] = x[k]+v; v += a.count; i += x.length; }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('color', new T.BufferAttribute(C, 3, true)); g.setIndex(new T.BufferAttribute(I, 1)); const m = new T.Mesh(g, mat); m.frustumCulled = !/^(Sky|Hills|Ground)/.test(node.name); (node.userData.new ||= []).push(m);
+  }
+  return parts;
+}
+try {
+  const L = new GLTFLoader(), get = async f => { const q = await fetch(f); if (!q.ok) throw new Error(f+' '+q.status); return L.parseAsync(await q.arrayBuffer(), ''); };
+  const [w, g] = await Promise.all([get('../meadow/meadow.glb'), get('../character/charly.glb')]);
+  const tidy = w => { const nodes = []; w.scene.traverse(o => { if (o.isGroup && o !== w.scene || o.isMesh && !(o.parent.isGroup && o.parent !== w.scene && o.parent.children.some(c => c !== o && c.isMesh && c.name.startsWith(o.name.replace(/_\d+$/, ''))))) nodes.push(o); });
+  for (const n of nodes) { const parts = join(n); if (!parts) continue; for (const p of parts) { if (p !== n) n.remove(p); p.geometry.dispose(); } if (n.isMesh) { const h = n.userData.new; n.geometry = h[0].geometry; n.material = h[0].material; n.frustumCulled = h[0].frustumCulled; if (h[1]) n.add(h[1]); } else n.add(...n.userData.new); } };
+  tidy(w);
+  g.scene.traverse(o => { if (o.isMesh) { o.frustumCulled = false; if (o.material.name === 'Outline' && !o.material.userData.b) { o.material.userData.b = 1; inked(o.material, '.0055'); } } });
+  const stand = new T.Group(); stand.add(g.scene); scene.add(w.scene, stand);
+  const mw = new T.AnimationMixer(w.scene), mc = new T.AnimationMixer(g.scene); mw.clipAction(w.animations[0]).play(); let mr = null, rooms = null, inside = null, wait = null;
+  const fetchRooms = () => wait ||= (async () => { $('msg').textContent = 'Opening the doors…'; const q = await get('../rooms/charly-rooms.glb'); tidy(q); rooms = q.scene; rooms.visible = false; scene.add(rooms); mr = new T.AnimationMixer(rooms); mr.clipAction(q.animations[0]).play(); $('msg').textContent = ''; enter(inside); })().catch(e => { console.error(e); wait = null; $('msg').textContent = 'The rooms could not be loaded. Pick the room again to retry.'; });
+  const enter = k => { inside = k; indoors = !!k; w.scene.visible = !k; r.setClearColor(k ? '#26302C' : '#F1DDB2'); if (k && !rooms) fetchRooms(); if (rooms) { rooms.visible = !!k; for (const c of rooms.children) c.visible = c.name.endsWith('-'+k); } dirty = true; };
+  const show = [], props = {}; g.scene.traverse(o => { if (o.isBone && o.name.startsWith('Prop')) props[o.name.slice(4)] = o; }); g.scene.traverse(o => { if (props[o.name]) show.push([o, props[o.name]]); });
+  const nice = n => n[0].toUpperCase()+n.slice(1).replace('hive-', 'hive: ').replace('Hive-', 'Hive: '), where = {home: 'at home', door: 'at charly, the tree', path: 'under the tree', plot: 'at a free plot', site: 'at the building site', flowers: 'in the flowers', station: 'at the harvest station', swing: 'behind the houses'}; const label = k => where[k] || (k.startsWith('in-') ? 'inside '+k.slice(3) : 'at '+k.replace('hive-', '')), groups = (a, inn, opt) => `<optgroup label="On the meadow">${a.filter(x => !inn(x)).map(opt).join('')}</optgroup><optgroup label="Inside the hives">${a.filter(inn).map(opt).join('')}</optgroup>`;
+  $('shots').innerHTML = groups(shots.map((s, i) => [s, i]), x => !!x[0].room, ([s, i]) => `<option value="${i}">${s.room ? 'Inside ' : ''}${s.label}</option>`); $('clips').innerHTML = g.animations.map(a => `<option>${a.name}</option>`).join(''); for (const o of $('clips').options) o.textContent = nice(o.value), o.value = o.value;
+  $('clips').querySelectorAll('option').forEach((o, i) => { o.value = g.animations[i].name; }); $('spots').innerHTML = groups(Object.keys(spots), k => k.startsWith('in-'), k => `<option value="${k}">${label(k)}</option>`);
+  shot = shots[0]; let t = 0, free = false, dur = 1, hold = 0; const A = new T.Vector3(), B = new T.Vector3(), mixv = (o, [a, b], k) => o.fromArray(a).lerp(B.fromArray(b), k);
+  const act = n => { mc.stopAllAction(); const a = T.AnimationClip.findByName(g.animations, n); dur = a.duration; mc.clipAction(a).reset().play(); mc.setTime(calm ? dur*.35 : 0); $('clips').value = n; dirty = true; };
+  const mark = (n, yaw = 0) => { stand.position.fromArray(spots[n]); stand.rotation.y = yaw*Math.PI/180; $('spots').value = n; enter(n.startsWith('in-') ? n.slice(3) : null); };
+  const place = k => { const e = k*k*(3-2*k); mixv(cam.position, shot.cam, e); mixv(ctl.target, shot.look, e); ctl.target.x += aside(); mixv(stand.position, shot.at, k); cam.lookAt(ctl.target); dirty = true; };
+  const go = i => { shot = shots[i]; $('shots').value = i; t = 0; free = false; fov = shot.fov; act(shot.clip); mark(shot.spot, shot.yaw); lens(); place(calm ? .5 : 0); };
+  const step = d => go((+$('shots').value+d+shots.length) % shots.length);
+  $('shots').onchange = e => go(+e.target.value); $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+  $('film').onclick = e => { const v = !on(e.currentTarget); press(e.currentTarget, v); e.currentTarget.textContent = v ? 'Stop film' : 'Play film'; if (v) { press($('play'), true); go(0); } };
+  const stop = () => { free = true; press($('film'), false); $('film').textContent = 'Play film'; };
+  ctl.addEventListener('start', stop); ctl.addEventListener('change', () => { dirty = true; });
+  $('clips').onchange = e => act(e.target.value);
+  $('spots').onchange = e => { stop(); const k = e.target.value; mark(k); shot = {...shot, at: [spots[k], spots[k]]}; const o = spots[k], v = views[k]; mark(k, v.yaw); ctl.target.set(...(v.look ? v.look.map((q, i) => o[i]+q) : [o[0], o[1]+1.6, o[2]])); cam.position.set(o[0]+v.cam[0], o[1]+v.cam[1], o[2]+v.cam[2]); fov = v.fov; lens(); ctl.target.x += aside(); };
+  $('play').onclick = e => press(e.currentTarget, !on(e.currentTarget)); $('clean').onclick = e => { const v = !on(e.currentTarget); press(e.currentTarget, v); document.querySelector('h1').hidden = v; };
+  if (stage.requestFullscreen) $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen(); else $('full').hidden = true;
+  if (calm) press($('play'), false); go(0); $('msg').textContent = '';
+  const clock = new T.Clock(); let n = 0;
+  const frame = dt => { hold += dt; const moving = on($('play'));
+    if (free) ctl.update(dt);
+    if (hold >= 1/12-.004) { const d = Math.min(hold, .25); hold = 0; if (moving) { (inside ? mr : mw)?.update(d); mc.update(d); t += d; if (++n % 2 && !calm) boil.value = Math.random()*40; dirty = true;      // drawn on twos: twelve pictures a second
+        if (!free) { const film = on($('film')); if (film && t >= shot.sec && (!inside || rooms)) step(1); place(Math.min(t/shot.sec, 1)); } } $('bar').style.transform = `scaleX(${on($('film')) ? Math.min(t/shot.sec, 1) : 0})`; }
+    if (dirty) { dirty = false; for (const [o, b] of show) o.visible = b.scale.x > .01; r.render(scene, cam); } };
+  if (test) window.at = (i, k) => { go(i); (inside ? mr : mw).setTime((1.3+i*.7+k*shot.sec) % 8); mc.setTime((k*shot.sec) % dur); place(k); for (const [o, b] of show) o.visible = b.scale.x > .01; r.render(scene, cam); window.info = [r.info.render.calls, r.info.render.triangles]; return r.domElement.toDataURL('image/jpeg', .9); };
+  else r.setAnimationLoop(() => frame(Math.min(clock.getDelta(), .25)));
+  if (test) { await fetchRooms(); enter(null); }
+  window.frame = frame; window.ready = 1;
+} catch (e) { console.error(e); $('msg').textContent = 'The meadow could not be loaded here. Reload the page to try again.'; }
+</script></body></html>
