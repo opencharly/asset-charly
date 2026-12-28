@@ -1,13 +1,15 @@
 # AGENTS.md — opencharly/asset-charly
 
-Charly the bee in 3D and the film sets around Charly. `README.md` is the overview for people; this file is what an agent needs
+The home of everything that shows Charly the bee: the logo, the flat drawings, the 3D model and the film sets. `README.md` is the overview for people; this file is what an agent needs
 to use the assets without looking inside them, and to change them without losing work.
 
 ## Pick the right file
 
 | You want | Take |
 |---|---|
-| a picture of Charly on a page or slide | `character/poses/<name>.png` (transparent, cream edge) |
+| the logo | `brand/drawings/wordmark.svg`; favicons and the social card are in `brand/icons/` |
+| a drawing of Charly on a page | `brand/drawings/<name>.svg`; `mood-<name>` for expressions, `hive-<name>` for the area hives |
+| the same as a bitmap, in the 3D look | `character/poses/<name>.png` (transparent, cream edge) |
 | Charly moving on a web page | `character/charly.glb`, one animation per pose, named like the pictures |
 | a backdrop for explaining a hive | `rooms/charly-rooms.glb`, or `rooms/charly-rooms.blend` |
 | the meadow, the tree, the place under the tree | `meadow/meadow.glb`, or `meadow/charly-meadow.blend` |
@@ -58,6 +60,8 @@ bpy.data.objects['SignBoard-fedora'].hide_render = True          # without its b
 # one hive, set down on free site 7 of the meadow
 bpy.ops.import_scene.gltf(filepath=str(repo/'hives/charly-hives.glb'))
 bpy.ops.import_scene.gltf(filepath=str(repo/'meadow/meadow.glb'))
+for o in [o for o in bpy.data.objects if o.name.startswith('hive-') and o.name != 'hive-rhel']:
+    bpy.data.objects.remove(o)                                    # the file holds every building
 bpy.data.objects['hive-rhel'].matrix_world = bpy.data.objects['Place-07'].matrix_world
 ```
 
@@ -67,16 +71,22 @@ For three.js, use the example in `README.md`.
 
 | By hand | Written by |
 |---|---|
-| `source/`, `character/face.svg`, `character/viewer.html`, the Markdown files | — |
+| `source/`, `brand/crops.json`, `character/viewer.html`, the Markdown files | — |
+| `brand/sheets/`: the supplied originals; on four, the figures with a logo of another project were taken out. Do not edit them | — |
+| `brand/drawings/` | `source/trace-brand.py` |
+| `brand/icons/` | `source/build-brand.mjs` |
 | `character/charly.glb`, `charly.blend`, `poses/` | Charly's own scripts, see `character/README.md` |
 | `meadow/`, `rooms/`, `hives/`, `viewer/index.html` | `source/build.sh` |
 | `character/stills/`, `character/all-poses.png`, `meadow/monument.jpg`, `rooms/interiors.jpg`, `hives/hives.jpg` | screenshots; no script makes them |
 
 Never edit a generated file. Change its source, rebuild, and commit both together. When you change `charly.glb`, rebuild the
-`blend` step too, because both films contain Charly. When the look changes, renew the screenshots.
+`blend` step too, because both films contain Charly. When the look changes, take the screenshots again: from the
+viewer for the meadow and the rooms, from `character/viewer.html` for Charly.
 
 ## Keep to these
 
+- **One home.** A Charly file lives here. `opencharly/docs` holds copies of what its site shows; after a change here has landed,
+  update them in its `public/brand/`.
 - **Nothing copyrighted.** No logo, mascot, brand picture or lettering of another project, and none redrawn. Nod to a project through
   its colours or its theme.
 - **Every building is one of a kind** in shape, pattern and colours. A new hive is a new design, not a recoloured old one.
@@ -93,6 +103,8 @@ Never edit a generated file. Change its source, rebuild, and commit both togethe
 the street and touching buildings. The last line also lists plots whose front garden meets a path; that is expected.
 
 `source/build.sh blend` must end in `0 wrong` twice. For Charly, `python3 source/check-charly-3d.py` must report `findings: 0`.
+For the drawings and the icons, `node source/check-brand.mjs` must print no `FAIL`. The checks prove themselves with
+`--self-test`: `check-brand.mjs`, `trace-brand.py` and `check-charly-3d.py`.
 
 The same source gives the same `.glb` files, `map.png` and `.json` files byte for byte, with the versions in `source/requirements.txt`.
 The `.blend` files differ after every build, even without a change, so commit them only when their content changed. Then look at the
