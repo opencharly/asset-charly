@@ -115,6 +115,10 @@ def self_test():
               ('a foot through the floor', idle_, lambda P: P.update(RootT=V(0, -.05, 0))), ('a book inside the body', read_, lambda P: P.update({'@Book': (V(0, .72, .30), I, 1.)}))]
     missed = 0
     for what, (n, fn, d, k), change in faults: print(what); missed += not every([(n, bad(fn, change), d, 2)])
+    head_svg = open(build.SVG).read(); cut = head_svg.rindex('<path')
+    try: face(head_svg[:cut]+head_svg[head_svg.index('/>', cut)+2:]); said = 'accepted'; missed += 1
+    except SystemExit as stop: said = str(stop); missed += '10 parts' not in said
+    print('a face that lost a part:', said)
     print('a leg with a hole'); missed += solid_test('leg and foot', LM[0], LM[2][1:])
     print('self-test:', 'every fault is found' if not missed else f'{missed} faults were missed'); return missed
 if __name__ == '__main__':
