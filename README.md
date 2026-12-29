@@ -14,14 +14,14 @@ videos, pages and pictures.
 | [`character/`](character/README.md) | Charly: `charly.glb` and `charly.blend`, a skeleton, 52 animations, props, and a still of 51 poses |
 | `meadow/` | the outdoor set: `meadow.glb`, the film `charly-meadow.blend` (14 shots, 78 seconds), the map, and `shots.json` |
 | `rooms/` | the inside of each of the 24 hives: `charly-rooms.glb`, the film `charly-rooms.blend` (24 shots), and `rooms.json` |
-| `hives/` | every building on its own in `charly-hives.glb`, the 24 of the meadow, nine that wait for a place, and two earlier designs, `charly` and `yours` |
+| `hives/` | every building on its own in `charly-hives.glb`, the 24 of the meadow, nine that wait for a place, and two that belong to no site, `charly` and `yours` |
 | `viewer/` | a page to walk around the meadow and the rooms |
 | `source/` | the scripts that make the rest, except the screenshots and the supplied sheets |
 
 - **The map:** [`meadow/map.png`](meadow/map.png), with 24 built hives and 56 free sites
 - **All interiors:** [`rooms/interiors.jpg`](rooms/interiors.jpg)
-- **All poses:** `character/poses/`, one picture each. An earlier set of them is on one sheet, for a quick look:
-  [`character/all-poses.png`](character/all-poses.png)
+- **All poses:** `character/poses/`, one picture each. For a quick look at all of them on one sheet, open
+  [`character/all-poses.png`](character/all-poses.png), a screenshot
 
 ## Look around
 

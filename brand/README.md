@@ -6,7 +6,7 @@ The flat side of the brand. `opencharly/docs` shows copies of some of these file
 |---|---|
 | `drawings/<name>.svg` | one file each: poses of the whole Charly, `hero` (the large one), `head`, expressions (`mood-…`), hive icons (`hive-…`), and the logo, `wordmark` |
 | `icons/` | four favicons and `social.png`, the card shown with a shared link |
-| `sheets/` | the supplied originals, used or not; on four of them, the figures with a logo of another project were taken out. Do not edit them |
+| `sheets/` | the supplied originals, used or not, without the figures that carry a logo of another project. Do not edit them |
 | `crops.json` | every drawing: its sheet, its place on it, and what is drawn anew because the sheet has it wrong |
 
 ## Use a drawing
@@ -33,7 +33,7 @@ From the root of the repository:
 python3 -m venv /tmp/v && /tmp/v/bin/pip install vtracer==1.1.0 numpy==2.5.5 scipy==1.18.1 pillow==13.0.0
 npm ci      # these versions are for the drawings only; the 3D scripts have their own in source/requirements.txt
 
-/tmp/v/bin/python source/trace-brand.py [name ...]     # writes drawings/, all of them in about 2 minutes
+/tmp/v/bin/python source/trace-brand.py [name ...]     # writes drawings/, all of them if you name none
 node source/build-brand.mjs                            # writes icons/ from head, hero and wordmark
 node source/check-brand.mjs                            # compares every drawing with its sheet, and icons/ with a fresh drawing
 ```

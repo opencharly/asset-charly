@@ -44,7 +44,7 @@ def rgb_of(colour):
 def cleaned(mask, least):
     """The mask without its specks."""
     lab, n = nd.label(mask)
-    return np.isin(lab, np.flatnonzero(np.bincount(lab.ravel(), minlength=n + 1) >= least)[int(not mask.all()):]) & mask
+    return np.isin(lab, 1 + np.flatnonzero(np.bincount(lab.ravel(), minlength=n + 1)[1:] >= least))
 
 
 def disc(r):
@@ -212,10 +212,10 @@ def trace(name, spec):
     rgb = np.array(Image.fromarray(rgb0).resize(size, Image.LANCZOS)).astype(float)
     alpha = np.array(src.getchannel("A").resize(size, Image.LANCZOS)) > 128
     lab, n = nd.label(alpha)
-    if n:  # specks the sheet's own cut-out left behind
-        area = nd.sum(alpha, lab, range(1, n + 1))
-        cut = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])) if spec.get("alone") else []  # a neighbour on the sheet
-        alpha = np.isin(lab, [i + 1 for i, s in enumerate(area) if s >= 12 * scale * scale and i + 1 not in cut])
+    area = nd.sum(alpha, lab, range(1, n + 1))
+    cut = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])) if spec.get("alone") else []  # a neighbour on the sheet
+    # Without the specks of the sheet's own cut-out.
+    alpha = np.isin(lab, [i + 1 for i, s in enumerate(area) if s >= 12 * scale * scale and i + 1 not in cut])
 
     drawn = alpha
     if "wing" in spec:
@@ -324,9 +324,8 @@ def trace(name, spec):
     lines = nd.gaussian_filter(lines.astype(float), scale * 0.5) > 0.5
     limb = nd.binary_opening(dark & ~lines, disc(scale * 1.4))
     lab, n = nd.label(limb)
-    limb = np.isin(lab, 1 + np.flatnonzero(nd.mean(light, lab, range(1, n + 1)) > 17)) if n else limb
+    limb = np.isin(lab, 1 + np.flatnonzero(nd.mean(light, lab, range(1, n + 1)) > 17))
     limb = cleaned(limb, spec.get("limb", 0) * scale * scale)  # where two outlines meet is no limb
-    lines = dark & ~limb
     for x0, y0, x1, y1 in spec.get("black", []):
         limb[int(y0 * scale):int(y1 * scale), int(x0 * scale):int(x1 * scale)] = False
     lines = dark & ~limb
@@ -335,7 +334,7 @@ def trace(name, spec):
 
     paths = []
     if spec.get("edge", True):
-        r = max(3, round(size[0] / 55))
+        r = round(size[0] / 55)
         pad_rgb = np.zeros_like(img) + 255
         edge = nd.gaussian_filter(nd.distance_transform_edt(~alpha), scale) <= r
         paths += [re.sub(r'fill="[^"]*"', f'fill="{EDGE}"', p) for p in shapes(pad_rgb, edge, 20)]

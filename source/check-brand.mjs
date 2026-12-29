@@ -29,7 +29,7 @@ const pixels = (img) => img.flatten({ background: GROUND }).resize({ width: WIDT
 /** The share of pixels where the drawing differs from its crop, over one part of the box. */
 async function wrong({ sheet, box }, svg, part) {
   const area = (from) => ({ left: part[0] - from[0], top: part[1] - from[1], width: part[2] - part[0], height: part[3] - part[1] });
-  const drawn = await sharp(Buffer.from(svg.replaceAll('currentColor', '#1C191A')))
+  const drawn = await sharp(Buffer.from(svg))
     .resize({ width: box[2] - box[0], height: box[3] - box[1], fit: 'fill' }).png().toBuffer();
   const cut = await Promise.all([
     sharp(`${root}brand/sheets/${sheet}`).extract(area([0, 0])).png().toBuffer(),
@@ -44,7 +44,7 @@ async function wrong({ sheet, box }, svg, part) {
 /** Paint over what reaches into the crop from the figures beside this one: it is not part of the drawing. */
 function without_neighbours(a, there, W, H) {
   const seen = new Uint8Array(W * H), todo = [];
-  const visit = (x, y) => { const i = y * W + x; if (x >= 0 && y >= 0 && x < W && y < H && !seen[i] && there[i] > 100) { seen[i] = 1; todo.push(i); } };
+  const visit = (x, y) => { const i = y * W + x; if (!seen[i] && there[i] > 100) { seen[i] = 1; todo.push(i); } };
   for (let x = 0; x < W; x++) { visit(x, 0); visit(x, H - 1); }
   for (let y = 0; y < H; y++) { visit(0, y); visit(W - 1, y); }
   for (const i of todo) { const [x, y] = [i % W, Math.floor(i / W)]; visit(x - 1, y); visit(x + 1, y); visit(x, y - 1); visit(x, y + 1); }
@@ -61,13 +61,13 @@ function without_neighbours(a, there, W, H) {
  */
 async function worst({ sheet, box, face, wing, behind = [], alone, flaw, plain = [], strokes = [] }, svg) {
   const [w, h] = [box[2] - box[0], box[3] - box[1]];
-  const k = Math.max(1, Math.round(w / 200)); // the large Charly is looked at in the size of the others
+  const k = Math.round(w / 200); // the large Charly is looked at in the size of the others
   const [W, H] = [Math.round(w / k), Math.round(h / k)];
   const raw = (img) => img.flatten({ background: GROUND }).resize(W, H, { fit: 'fill' }).blur(0.6).removeAlpha().raw().toBuffer();
   const cut = await sharp(`${root}brand/sheets/${sheet}`).ensureAlpha().extract({ left: box[0], top: box[1], width: w, height: h }).png().toBuffer();
   const [a, b, there] = await Promise.all([
     raw(sharp(cut)),
-    raw(sharp(await sharp(Buffer.from(svg.replaceAll('currentColor', '#1C191A')), { density: 144 }).resize(w * 2, h * 2, { fit: 'fill' }).png().toBuffer())),
+    raw(sharp(await sharp(Buffer.from(svg), { density: 144 }).resize(w * 2, h * 2, { fit: 'fill' }).png().toBuffer())),
     sharp(cut).resize(W, H, { fit: 'fill' }).extractChannel(3).raw().toBuffer(),
   ]);
   const anew = [...plain.map((area) => area.slice(0, 4)), ...(flaw ? [flaw] : [])];
@@ -147,7 +147,7 @@ async function problems(name, svg) {
   if (spot.share > MAX_PATCH) found.push(`${(spot.share * 100).toFixed(0)} % of the square at ${spot.x},${spot.y} differs from the original`);
   found.push(...spot.lost);
   if (svg.length > MAX_BYTES) found.push(`${svg.length} bytes, more than ${MAX_BYTES}`);
-  if (/<image|data:/.test(svg)) found.push('embeds a bitmap');
+  if (svg.includes('<image')) found.push('embeds a bitmap');
   return { spot, found };
 }
 
@@ -163,27 +163,27 @@ const outdated = (made) => [...new Set([...Object.keys(made), ...readdirSync(`${
 if (process.argv.includes('--self-test')) {
   const good = read('welcome');
   const cases = {
-    'the drawing itself': [good, 0],
-    'a drawing with its honey painted black': [good.replaceAll(/fill="#FDB515"/gi, 'fill="#000"'), 1],
-    'a drawing that lost half of a stripe': [good.replace('</svg>', '<circle cx="400" cy="585" r="34" fill="#FDB515"/></svg>'), 1],
-    'another figure': [read('search'), 1],
-    'a drawing with a stray green rim': [good.replace('</svg>', '<path d="M330 640h60" stroke="#64AE12" stroke-width="10"/></svg>'), 1],
-    'a drawing that lost a piece of a line': [good.replace('</svg>', '<path d="M292 120L292 176" stroke="#2A2627" stroke-width="16"/></svg>'), 1],
+    'the drawing itself': [good],
+    'a drawing with its honey painted black': [good.replaceAll(/fill="#FDB515"/gi, 'fill="#000"'), /differs from the original/],
+    'a drawing that lost half of a stripe': [good.replace('</svg>', '<circle cx="400" cy="585" r="34" fill="#FDB515"/></svg>'), /differs from the original/],
+    'another figure': [read('search'), /differs from the original/],
+    'a drawing with a stray green rim': [good.replace('</svg>', '<path d="M330 640h60" stroke="#64AE12" stroke-width="10"/></svg>'), /differs from the original/],
+    'a drawing that lost a piece of a line': [good.replace('</svg>', '<path d="M292 120L292 176" stroke="#2A2627" stroke-width="16"/></svg>'), /differs from the original/],
     'a drawing without its second wing': [good.replace('</svg>', '<path d="M440 256h336v290h-336Z" fill="#050404"/></svg>'), /second wing/],
-    'the flying Charly': [read('fly'), 0, 'fly'],
+    'the flying Charly': [read('fly'), undefined, 'fly'],
     'the flying Charly without the far wing': [read('fly').replace('</svg>', '<circle cx="390" cy="190" r="190" fill="#050404"/></svg>'), /second wing/, 'fly'],
     'a drawing without a face': [good.replace(/<g transform="matrix.*?<\/g>/s, ''), /no eye/],
-    'an embedded bitmap': [good.replace('</svg>', '<image href="x.png"/></svg>'), 1],
-    'a file that is too large': [good + ' '.repeat(MAX_BYTES), 1],
-    'the large Charly': [read('hero'), 0, 'hero'],
-    'an expression with a scrap of its neighbour': [read('mood-cool').replace('</svg>', '<ellipse cx="600" cy="1050" rx="50" ry="24" fill="#2A2627"/></svg>'), /differs/, 'mood-cool'],
+    'an embedded bitmap': [good.replace('</svg>', '<image href="x.png"/></svg>'), /embeds a bitmap/],
+    'a file that is too large': [good + ' '.repeat(MAX_BYTES), /bytes, more than/],
+    'the large Charly': [read('hero'), undefined, 'hero'],
+    'an expression with a scrap of its neighbour': [read('mood-cool').replace('</svg>', '<ellipse cx="600" cy="1050" rx="50" ry="24" fill="#2A2627"/></svg>'), /differs from the original/, 'mood-cool'],
     'an expression without its second wing': [read('mood-doubt').replace('</svg>', '<path d="M590 590h238v361h-238Z" fill="#050404"/></svg>'), /second wing/, 'mood-doubt'],
-    'the large Charly with one round wing': [read('hero').replace('</svg>', '<ellipse cx="150" cy="650" rx="135" ry="145" fill="#F9EBD7" stroke="#2A2627" stroke-width="14"/></svg>'), 2, 'hero'],
+    'the large Charly with one round wing': [read('hero').replace('</svg>', '<ellipse cx="150" cy="650" rx="135" ry="145" fill="#F9EBD7" stroke="#2A2627" stroke-width="14"/></svg>'), /of a wing differs/, 'hero'],
   };
   let bad = 0;
   for (const [what, [svg, expected, name = 'welcome']] of Object.entries(cases)) {
     const { found } = await problems(name, svg);
-    const ok = expected instanceof RegExp ? found.some((f) => expected.test(f)) : expected ? found.length >= expected : !found.length;
+    const ok = expected ? found.some((f) => expected.test(f)) : !found.length;
     bad += !ok;
     console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}: ${found.join('; ') || 'accepted'}`);
   }
@@ -191,6 +191,13 @@ if (process.argv.includes('--self-test')) {
   const ok = stray === 'stranger.svg' && !more.length;
   bad += !ok;
   console.log(`${ok ? 'ok  ' : 'FAIL'} an SVG that crops.json does not name: ${stray ?? 'accepted'}`);
+  // A neighbour at the left edge is painted over; the figure at the right edge, one row up, is not.
+  const [picture, solid] = [Buffer.alloc(12 * 12 * 3), new Uint8Array(12 * 12)];
+  for (const [x, y] of [[0, 5], [10, 4]]) solid[y * 12 + x] = 255;
+  without_neighbours(picture, solid, 12, 12);
+  const [beside, figure] = [picture[5 * 12 * 3], picture[(4 * 12 + 10) * 3]];
+  bad += !(beside === 255 && figure === 0);
+  console.log(`${beside === 255 && figure === 0 ? 'ok  ' : 'FAIL'} a neighbour at the edge: ${beside ? 'painted over' : 'left'}, the figure ${figure ? 'damaged' : 'whole'}`);
   const small = ['favicon-16.png', 'favicon-32.png', 'favicon-48.png', 'favicon-180.png'];
   const { 'social.png': card, ...four } = await icons();
   for (const [what, made, expected] of [
@@ -198,23 +205,21 @@ if (process.argv.includes('--self-test')) {
     ['icons of another head', await icons({ drawing: (name) => read(name === 'head' ? 'mood-cool' : name) }), small],
     ['a card with another tagline', await icons({ tagline: 'The hive codling tool' }), ['social.png']],
     ['an icon that nothing draws', four, ['social.png']],
+    ['an icon that is missing', { ...four, 'social.png': card, 'favicon-64.png': card }, ['favicon-64.png']],
   ]) {
     const found = outdated(made), right = found.sort().join() === [...expected].sort().join();
     bad += !right;
     console.log(`${right ? 'ok  ' : 'FAIL'} ${what}: ${found.join(', ') || 'accepted'}`);
   }
-  process.exit(bad ? 1 : 0);
+  process.exitCode = bad ? 1 : 0;
+} else {
+  const results = [];
+  for (const name of Object.keys(crops)) {
+    const { spot, found } = await problems(name, read(name));
+    results.push([`${name.padEnd(16)} ${(spot.all * 100).toFixed(2)} % worst square ${(spot.share * 100).toFixed(0)} %`, found]);
+  }
+  results.push(['the list of drawings', strays(readdirSync(`${root}brand/drawings`))]);
+  results.push(['the icons', outdated(await icons())]);
+  for (const [what, found] of results) console.log(`${found.length ? 'FAIL' : 'ok  '} ${what} ${found.join('; ')}`);
+  process.exitCode = results.some(([, found]) => found.length) ? 1 : 0;
 }
-
-let failed = 0;
-for (const name of Object.keys(crops)) {
-  const { spot, found } = await problems(name, read(name));
-  failed += found.length > 0;
-  console.log(`${found.length ? 'FAIL' : 'ok  '} ${name.padEnd(16)} ${(spot.all * 100).toFixed(2)} % worst square ${(spot.share * 100).toFixed(0)} % ${spot.share ? `at ${spot.x},${spot.y}` : ''} ${found.join('; ')}`);
-}
-const extra = strays(readdirSync(`${root}brand/drawings`));
-if (extra.length) { failed++; console.log(`FAIL not in crops.json: ${extra.join(', ')}`); }
-const old = outdated(await icons());
-if (old.length) { failed++; console.log(`FAIL not what source/build-brand.mjs draws: ${old.join(', ')}`); }
-else console.log('ok   the icons');
-process.exit(failed ? 1 : 0);

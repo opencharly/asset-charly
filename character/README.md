@@ -10,7 +10,7 @@ lights, gradients or cast shadows: light and shade are painted on.
 | `charly.blend` | the same model for Blender 5.3 |
 | `poses/<name>.png` | a still of each animation except `rest`, transparent, with a cream edge for dark pages |
 | `viewer.html` | a page that turns the model, plays each animation and shows the skeleton |
-| `stills/`, `all-poses.png` | an earlier set of the stills, and all of them on one sheet; the scripts do not rebuild these |
+| `stills/`, `all-poses.png` | screenshots of the poses, one each and all on one sheet; no script makes them, so for the exact look take `poses/` |
 
 ## Use the model
 

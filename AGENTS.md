@@ -72,7 +72,7 @@ For three.js, use the example in `README.md`.
 | By hand | Written by |
 |---|---|
 | `source/`, `brand/crops.json`, `character/viewer.html`, the Markdown files | — |
-| `brand/sheets/`: the supplied originals; on four, the figures with a logo of another project were taken out. Do not edit them | — |
+| `brand/sheets/`: the supplied originals, without the figures that carry a logo of another project. Do not edit them | — |
 | `brand/drawings/` | `source/trace-brand.py` |
 | `brand/icons/` | `source/build-brand.mjs` |
 | `character/charly.glb`, `charly.blend`, `poses/` | Charly's own scripts, see `character/README.md` |
