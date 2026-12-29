@@ -14,9 +14,9 @@ videos, pages and pictures.
 | [`character/`](character/README.md) | Charly: `charly.glb` and `charly.blend`, a skeleton, 52 animations, props, and a still of 51 poses |
 | `meadow/` | the outdoor set: `meadow.glb`, the film `charly-meadow.blend` (14 shots, 78 seconds), the map, and `shots.json` |
 | `rooms/` | the inside of each of the 24 hives: `charly-rooms.glb`, the film `charly-rooms.blend` (24 shots), and `rooms.json` |
-| `hives/` | every building on its own in `charly-hives.glb`, the 24 of the meadow, nine that wait for a place, and two that belong to no site, `charly` and `yours` |
+| `hives/` | every building on its own in `charly-hives.glb`, the 24 of the meadow, nine that stand on no site, and two spare designs, `charly` and `yours`, for hives that need no site: the Charly hive lives in the tree |
 | `viewer/` | a page to walk around the meadow and the rooms |
-| `source/` | the scripts that make the rest, except the screenshots and the supplied sheets |
+| `source/` | the scripts; `AGENTS.md` lists which file each one writes, and which are made by hand |
 
 - **The map:** [`meadow/map.png`](meadow/map.png), with 24 built hives and 56 free sites
 - **All interiors:** [`rooms/interiors.jpg`](rooms/interiors.jpg)
@@ -108,7 +108,7 @@ described in [`character/README.md`](character/README.md), those of the logo and
 **Put a hive on a free site.** Nothing else on the meadow moves.
 
 1. Pick a number from the map. In the entry with that `no` in `source/plots.json`, change `"hive": null` to the hive's name.
-2. Nine buildings are designed and waiting: `rhel`, `centos`, `rocky`, `almalinux`, `archarm`, `manjaro`, `endeavouros`, `omarchy` and
+2. Nine buildings have a design but no site and no room: `rhel`, `centos`, `rocky`, `almalinux`, `archarm`, `manjaro`, `endeavouros`, `omarchy` and
    `firecracker`. Any other hive needs its building first: a function `b_<name>` in `source/build_meadow.py`, and its colours in `PALS`.
 3. Give the hive a room in `source/rooms.py`: a function like those beside it, and its line in `ROOMS`. Without a room, the build stops.
 4. Run `source/build.sh`.

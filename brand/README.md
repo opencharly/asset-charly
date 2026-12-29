@@ -31,7 +31,7 @@ From the root of the repository:
 
 ```bash
 python3 -m venv /tmp/v && /tmp/v/bin/pip install vtracer==1.1.0 numpy==2.5.5 scipy==1.18.1 pillow==13.0.0
-npm ci      # these versions are for the drawings only; the 3D scripts have their own in source/requirements.txt
+npm ci      # the Python versions above are for the drawings only; the 3D scripts have theirs in source/requirements.txt
 
 /tmp/v/bin/python source/trace-brand.py [name ...]     # writes drawings/, all of them if you name none
 node source/build-brand.mjs                            # writes icons/ from head, hero and wordmark
